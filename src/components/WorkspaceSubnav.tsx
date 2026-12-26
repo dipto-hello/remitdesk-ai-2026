@@ -11,8 +11,8 @@ const TABS = [
 
 export function WorkspaceSubnav() {
   return (
-    <div className="mb-6 overflow-x-auto pb-1">
-      <div className="inline-flex min-w-full sm:min-w-0 bg-white border border-slate-200 rounded-xl p-1 gap-1 shadow-xs">
+    <div className="mb-6 overflow-x-auto border-b border-slate-200">
+      <div className="flex min-w-max gap-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -21,10 +21,10 @@ export function WorkspaceSubnav() {
               to={tab.to}
               end={tab.end}
               className={({ isActive }) =>
-                `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                `inline-flex items-center gap-2 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 -mb-px whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-[#0F172A] text-white'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]'
+                    ? 'border-[#059669] text-[#0F172A]'
+                    : 'border-transparent text-slate-500 hover:text-[#0F172A] hover:border-slate-300'
                 }`
               }
             >

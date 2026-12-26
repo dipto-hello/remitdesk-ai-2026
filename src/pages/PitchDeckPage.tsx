@@ -203,25 +203,46 @@ export function PitchDeckPage() {
                 <h2 className="font-bold text-sm text-[#0F172A]">ARR Growth Curve</h2>
                 <ProjectionBadge />
               </div>
-              <svg viewBox="0 0 320 220" className="w-full h-auto" role="img" aria-label="5-year ARR projection bar chart from US$0.414M to US$100M">
+              <svg viewBox="0 0 360 240" className="w-full h-auto" role="img" aria-label="5-year ARR projection bar chart from US$0.414M to US$100M">
+                {[0, 25, 50, 75, 100].map((tick) => {
+                  const yPos = 190 - Math.round((tick / 100) * 150);
+                  return (
+                    <g key={tick}>
+                      <line
+                        x1="44"
+                        y1={yPos}
+                        x2="346"
+                        y2={yPos}
+                        stroke={tick === 0 ? '#CBD5E1' : '#E2E8F0'}
+                        strokeWidth={tick === 0 ? 1.5 : 1}
+                        strokeDasharray={tick === 0 ? undefined : '4 4'}
+                      />
+                      <text x="38" y={yPos + 3.5} textAnchor="end" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                        ${tick}M
+                      </text>
+                    </g>
+                  );
+                })}
                 {YEARS.map((y, idx) => {
-                  const maxH = 155;
+                  const maxH = 150;
                   const h = Math.max(4, Math.round((y.totalNum / 100) * maxH));
-                  const x = 22 + idx * 58;
-                  const topY = 180 - h;
+                  const x = 56 + idx * 58;
+                  const topY = 190 - h;
                   return (
                     <g key={y.year}>
-                      <rect x={x} y={topY} width="38" height={h} rx="6" fill={idx === 4 ? '#059669' : '#0F172A'} />
-                      <text x={x + 19} y={topY - 6} textAnchor="middle" fill="#0F172A" fontSize="10" fontWeight="700">
+                      <rect x={x} y={topY} width="38" height={h} rx="5" fill={idx === 4 ? '#059669' : '#0F172A'} />
+                      <text x={x + 19} y={topY - 6} textAnchor="middle" fill="#0F172A" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                         {y.total}
                       </text>
-                      <text x={x + 19} y="200" textAnchor="middle" fill="#64748B" fontSize="10">
+                      <text x={x + 19} y="208" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
                         Y{idx + 1}
                       </text>
                     </g>
                   );
                 })}
-                <line x1="12" y1="180" x2="310" y2="180" stroke="#CBD5E1" strokeWidth="1.5" />
+                <text x="195" y="229" textAnchor="middle" fill="#64748B" fontSize="9.5">
+                  Projection horizon (Dhaka &rarr; Global)
+                </text>
               </svg>
               <p className="text-[11px] text-slate-500 text-center">Projection — illustrative 5-year scaling trajectory.</p>
             </section>

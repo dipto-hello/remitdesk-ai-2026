@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileCheck2, Lock, ShieldBan } from 'lucide-react';
+import { CheckCircle2, FileCheck2, Lock, ShieldBan } from 'lucide-react';
 import { runAgentAExtract, runAgentBDraft } from '../ai/harness';
 import {
   Badge,
@@ -23,6 +23,7 @@ export function AppContractsPage() {
     contractId: string;
     proposedFeeCents: number;
   } | null>(null);
+  const [coApprovedMsg, setCoApprovedMsg] = useState<string | null>(null);
 
   const selectedPreset =
     SCOPE_CREEP_PRESETS.find((p) => p.id === selectedPresetId) ?? SCOPE_CREEP_PRESETS[0];
@@ -35,10 +36,12 @@ export function AppContractsPage() {
     if (p) {
       setRequestText(p.rawChat);
       setResult(null);
+      setCoApprovedMsg(null);
     }
   };
 
   const handleCheckScope = () => {
+    setCoApprovedMsg(null);
     const extraction = runAgentAExtract(requestText, state.rules, {
       lockedScopeItems: activeContract.scope_items_json,
     });
@@ -77,6 +80,20 @@ export function AppContractsPage() {
         ? `Silent SOW edit blocked. Total kept unchanged at ${formatUsdCents(activeContract.total_cents)}; Change Order draft generated (${formatUsdCents(selectedPreset.proposedFeeCents)}).`
         : 'No scope creep detected against locked SOW.',
       outcome: extraction.scope_creep_detected ? 'Blocked' : 'Allowed',
+    });
+  };
+
+  const handleRecordCoApproval = () => {
+    if (!result?.draft) return;
+    const msg = `Demo review logged for Change Order (+${formatUsdCents(result.proposedFeeCents)}). Locked SOW ${activeContract.id} remains unchanged at ${formatUsdCents(activeContract.total_cents)} until signed by the client.`;
+    setCoApprovedMsg(msg);
+    appendAuditEvent({
+      actor_role: 'User (Demo)',
+      action: `Recorded Change Order Approval (Demo) — ${activeContract.id}`,
+      rule_ids: ['R-04', 'R-07'],
+      input_summary: `CO draft fee ${formatUsdCents(result.proposedFeeCents)} on ${activeContract.id}`,
+      decision: msg,
+      outcome: 'Recorded',
     });
   };
 
@@ -240,6 +257,24 @@ export function AppContractsPage() {
                       Optional Add-on Estimate: <strong className="tabular-nums text-[#059669]">+{formatUsdCents(result.proposedFeeCents)}</strong> (Projection)
                     </span>
                   </div>
+                  <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] text-slate-500">
+                      Never auto-sent. Record human sign-off to log in <code className="font-mono">/audit</code>.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleRecordCoApproval}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#059669] text-white text-xs font-semibold hover:bg-emerald-700 transition-colors"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      Record Change Order Approval (Demo)
+                    </button>
+                  </div>
+                  {coApprovedMsg && (
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-xs text-emerald-900">
+                      {coApprovedMsg}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

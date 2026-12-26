@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Database, RotateCcw, Save, ShieldCheck } from 'lucide-react';
 import { Badge, RuleTag, SyntheticDemoBadge } from '../components/Badge';
 import { useApp } from '../context/AppContext';
+import { INITIAL_RULES } from '../data/rules';
 import { formatBps, formatUsdCents } from '../engine/format';
 import type { DomainRule } from '../types/domain';
 
@@ -47,7 +48,8 @@ export function AdminPage() {
     resetDemoData();
     setUsdCapInput('2500');
     setFxCapBpsInput('350');
-    setSavedBanner('Workspace reset to initial 19 Synthetic Demo Data records.');
+    setDraftRules(INITIAL_RULES.map((r) => ({ ...r, keywords: [...r.keywords] })));
+    setSavedBanner('Workspace reset to initial 19 Synthetic Demo Data records and all 12 rules re-enabled.');
   };
 
   const pendingQueue = state.invoices.filter((i) => i.approval_required && i.status === 'Overdue');

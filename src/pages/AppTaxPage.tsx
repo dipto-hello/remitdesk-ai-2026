@@ -102,6 +102,28 @@ export function AppTaxPage() {
         </div>
       </div>
 
+      {/* BD Cross-Border Readiness Strip */}
+      <section className="grid md:grid-cols-3 gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <p className="text-xs font-semibold text-[#0F172A]">AD Bank PRC Coverage</p>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            <strong className="tabular-nums">{prcPct}%</strong> of payouts have a verified AD Bank PRC reference. Missing items trigger <strong>Tax Audit Risk — PRC Pending</strong> (<code className="font-mono">R-08</code>).
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <p className="text-xs font-semibold text-[#0F172A]">ERQ (Exporter&apos;s Retention Quota)</p>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            Track USD retained for SaaS/cloud spend separately from encashed BDT under Bangladesh Bank FERA 1947 practices. Design target only.
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <p className="text-xs font-semibold text-[#0F172A]">PSR (Proof of Submission of Return)</p>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            Checklist: link PRCs + Sixth Schedule expense receipts before annual filing. Not legal, CA, or tax advice.
+          </p>
+        </div>
+      </section>
+
       {/* Remittance payouts & PRC status */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

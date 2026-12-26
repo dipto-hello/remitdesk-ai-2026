@@ -261,4 +261,24 @@ describe('Seeded Data Integrity & 10-Case AI Eval Suite', () => {
       expect(c.passed, `${c.id} failed: expected="${c.expected}" actual="${c.actual}"`).toBe(true);
     }
   });
+
+  it('clones initial state cleanly so rule toggles never leak across resets', () => {
+    const s1 = createInitialState();
+    s1.rules[2].enabled = false;
+    s1.policy.approvalThresholdUsdCents = 150000;
+    const s2 = createInitialState();
+    expect(s2.rules[2].enabled).toBe(true);
+    expect(INITIAL_RULES[2].enabled).toBe(true);
+    expect(s2.policy.approvalThresholdUsdCents).toBe(250000);
+  });
+
+  it('shows exact Wise vs Payoneer net BDT savings on US$2,400', () => {
+    const rows = compareRails(240000, 12000);
+    const wise = rows.find((r) => r.rail === 'Wise');
+    const payoneer = rows.find((r) => r.rail === 'Payoneer');
+    expect(wise).toBeDefined();
+    expect(payoneer).toBeDefined();
+    expect(wise!.result.net_bdt_paisa - payoneer!.result.net_bdt_paisa).toBeGreaterThan(0);
+    expect(payoneer!.result.net_bdt_paisa).toBe(27237600);
+  });
 });

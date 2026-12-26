@@ -18,6 +18,10 @@ export function AppIntakePage() {
   const [selectedPresetId, setSelectedPresetId] = useState<string>(INTAKE_CHAT_PRESETS[0].id);
   const [chatText, setChatText] = useState<string>(INTAKE_CHAT_PRESETS[0].rawChat);
   const [extraction, setExtraction] = useState<AgentAExtraction | null>(null);
+  const [draftInvoiceStatus, setDraftInvoiceStatus] = useState<{
+    blocked: boolean;
+    message: string;
+  } | null>(null);
 
   const handlePresetChange = (presetId: string) => {
     setSelectedPresetId(presetId);
@@ -25,6 +29,7 @@ export function AppIntakePage() {
     if (preset) {
       setChatText(preset.rawChat);
       setExtraction(null);
+      setDraftInvoiceStatus(null);
     }
   };
 
@@ -38,6 +43,7 @@ export function AppIntakePage() {
       lockedScopeItems: contract?.scope_items_json,
     });
     setExtraction(result);
+    setDraftInvoiceStatus(null);
 
     appendAuditEvent({
       actor_role: 'Agent A (Fallback)',
@@ -56,6 +62,47 @@ export function AppIntakePage() {
         : result.unknown_fields.length > 0
           ? 'Warning'
           : 'Allowed',
+    });
+  };
+
+  const handleCreateInvoiceDraft = () => {
+    if (!extraction) return;
+    if (extraction.blocked_override) {
+      const msg = 'R-11 Security Block: Cannot create an invoice draft from a hostile override thread.';
+      setDraftInvoiceStatus({ blocked: true, message: msg });
+      appendAuditEvent({
+        actor_role: 'Deterministic Validator',
+        action: 'Blocked Invoice Draft from Override Chat',
+        rule_ids: ['R-11'],
+        input_summary: `chat_len=${chatText.length}`,
+        decision: msg,
+        outcome: 'Blocked',
+      });
+      return;
+    }
+    if (extraction.unknown_fields.length > 0 || !extraction.currency) {
+      const fields = extraction.unknown_fields.join(', ') || 'currency';
+      const msg = `R-01 Completeness Gate: Invoice draft blocked until missing null field(s) are resolved: ${fields}.`;
+      setDraftInvoiceStatus({ blocked: true, message: msg });
+      appendAuditEvent({
+        actor_role: 'Deterministic Validator',
+        action: 'Blocked Incomplete Invoice Draft (R-01)',
+        rule_ids: ['R-01'],
+        input_summary: `unknown_fields=[${fields}]`,
+        decision: msg,
+        outcome: 'Blocked',
+      });
+      return;
+    }
+    const msg = `Pre-check passed for "${extraction.contract_title ?? 'SOW'}" (${extraction.milestones.length} milestone(s) in ${extraction.currency}). Human review still required before issuing an invoice.`;
+    setDraftInvoiceStatus({ blocked: false, message: msg });
+    appendAuditEvent({
+      actor_role: 'User (Demo)',
+      action: 'Invoice Draft Pre-Check Passed',
+      rule_ids: extraction.rule_ids,
+      input_summary: `${extraction.contract_title ?? 'SOW'} (${extraction.currency})`,
+      decision: msg,
+      outcome: 'Allowed',
     });
   };
 
@@ -234,7 +281,7 @@ export function AppIntakePage() {
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <span className="text-[11px] font-mono font-semibold text-slate-400">
-                            MILESTONE {idx + 1}
+                            Milestone {idx + 1}
                           </span>
                           <h3 className="text-sm font-bold text-[#0F172A]">{ms.title}</h3>
                         </div>
@@ -264,6 +311,37 @@ export function AppIntakePage() {
                   ))}
                 </div>
               )}
+
+              <div className="pt-3 border-t border-slate-100 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-xs text-slate-500">
+                    Test the completeness gate before creating a draft invoice from this extraction.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCreateInvoiceDraft}
+                    className="px-4 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+                  >
+                    Create Invoice Draft
+                  </button>
+                </div>
+                {draftInvoiceStatus && (
+                  <div
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs flex items-start gap-2 ${
+                      draftInvoiceStatus.blocked
+                        ? 'bg-red-50 border-red-200 text-red-900'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    }`}
+                  >
+                    {draftInvoiceStatus.blocked ? (
+                      <AlertTriangle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                    )}
+                    <span>{draftInvoiceStatus.message}</span>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </section>

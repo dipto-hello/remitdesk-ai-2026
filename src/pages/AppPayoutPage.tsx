@@ -299,6 +299,48 @@ export function AppPayoutPage() {
                     Total Leakage: {formatBdtPaisa(calcResult.total_leakage_paisa)} ({formatBps(calcResult.total_leakage_bps)})
                   </span>
                 </div>
+
+                {/* Payout Leakage Breakdown Bar */}
+                {(() => {
+                  const gross = calcResult.gross_mid_market_bdt_paisa || 1;
+                  const railFeeBdtPaisa = calcResult.gross_mid_market_bdt_paisa - calcResult.mid_market_bdt_paisa;
+                  const keptPct = Math.max(0, Math.round((calcResult.net_bdt_paisa * 10000) / gross) / 100);
+                  const feePct = Math.max(0, Math.round((railFeeBdtPaisa * 10000) / gross) / 100);
+                  const fxPct = Math.max(0, Math.round((calcResult.fx_spread_loss_paisa * 10000) / gross) / 100);
+                  return (
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center justify-between text-[11px] font-medium text-slate-600">
+                        <span>Payout Leakage Breakdown (share of gross mid-market BDT)</span>
+                        <span className="tabular-nums font-semibold text-[#0F172A]">
+                          {keptPct.toFixed(2)}% retained
+                        </span>
+                      </div>
+                      <div
+                        className="h-3.5 w-full rounded-full overflow-hidden flex bg-slate-100 border border-slate-200"
+                        role="img"
+                        aria-label={`Net BDT kept ${keptPct.toFixed(2)}%, Rail fee ${feePct.toFixed(2)}%, FX spread loss ${fxPct.toFixed(2)}%`}
+                      >
+                        <div style={{ width: `${keptPct}%` }} className="bg-[#059669] h-full" />
+                        <div style={{ width: `${feePct}%` }} className="bg-[#D97706] h-full" />
+                        <div style={{ width: `${fxPct}%` }} className="bg-[#DC2626] h-full" />
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600 tabular-nums">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-xs bg-[#059669]" />
+                          Net BDT Kept: <strong>{formatBdtPaisa(calcResult.net_bdt_paisa)}</strong> ({keptPct.toFixed(2)}%)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-xs bg-[#D97706]" />
+                          Rail + Wire Fee: <strong>{formatBdtPaisa(railFeeBdtPaisa)}</strong> ({feePct.toFixed(2)}%)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-xs bg-[#DC2626]" />
+                          FX Spread Loss: <strong>{formatBdtPaisa(calcResult.fx_spread_loss_paisa)}</strong> ({fxPct.toFixed(2)}%)
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             )
           )}
