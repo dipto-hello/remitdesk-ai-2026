@@ -30,18 +30,18 @@ export function AuditPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Audit Trail &amp; 10-Case Self-Evaluation Suite
+          </h1>
+          <p className="text-sm text-slate-600">
+            Verify live expected vs. actual checks across extraction, FX math, scope blocking, idempotency, bounds, human gating, PRC risk, no-match fallback, and prompt-injection defense.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">F8 · Audit Log &amp; AI Evals</Badge>
             <SyntheticDemoBadge />
             <FallbackModeBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Audit Trail &amp; 10-Case Self-Evaluation Suite
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Verify live expected vs. actual checks across extraction, FX math, scope blocking, idempotency, bounds, human gating, PRC risk, no-match fallback, and prompt-injection defense.
-          </p>
         </div>
 
         <button

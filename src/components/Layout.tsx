@@ -48,8 +48,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="bg-[#0F172A] text-slate-200 text-xs">
           <div className="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-3">
             <p className="leading-snug truncate sm:whitespace-normal">
-              <strong className="text-emerald-300 font-semibold">Open Judge Demo:</strong>{' '}
-              Zero login wall. Verify{' '}
+              <strong className="text-emerald-300 font-semibold">Open Interactive Demo:</strong>{' '}
+              Zero login wall. Explore{' '}
               <Link to="/features" className="underline underline-offset-2 text-white hover:text-emerald-200">
                 F1–F10 workflows
               </Link>{' '}

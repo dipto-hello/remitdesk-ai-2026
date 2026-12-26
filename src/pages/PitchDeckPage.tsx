@@ -93,17 +93,17 @@ export function PitchDeckPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            US$100M 5-Year Projection &amp; Global Roadmap
+          </h1>
+          <p className="text-sm text-slate-600">
+            Every revenue, subscriber, margin, and market figure below is labeled <strong>Projection</strong> — not historical traction or guaranteed outcome.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">F9 · Business &amp; Expansion</Badge>
             <ProjectionBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            US$100M 5-Year Projection &amp; Global Roadmap
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Every revenue, subscriber, margin, and market figure below is labeled <strong>Projection</strong> — not historical traction or guaranteed outcome.
-          </p>
         </div>
       </div>
 

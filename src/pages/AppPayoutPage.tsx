@@ -109,20 +109,20 @@ export function AppPayoutPage() {
       <WorkspaceSubnav />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
-            <Badge tone="ink">F2 · Rule 1 Integer Math</Badge>
-            <SyntheticDemoBadge />
-            <ProjectionBadge />
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
             Net BDT &amp; FX Spread Calculator
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600">
             All calculations run in exact integer USD cents and BDT paisa with zero floating-point money math. Admin FX cap:{' '}
             <strong className="tabular-nums">{formatBps(state.policy.fxCapBps)}</strong>{' '}
             (R-03 is {r03Enabled ? 'ON' : 'OFF'}).
           </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Badge tone="ink">F2 · Rule 1 Integer Math</Badge>
+            <SyntheticDemoBadge />
+            <ProjectionBadge />
+          </div>
         </div>
         <button
           type="button"

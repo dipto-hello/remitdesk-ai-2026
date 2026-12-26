@@ -49,8 +49,14 @@ export function PresentationPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Interactive Product Walkthrough
+          </h1>
+          <p className="text-sm text-slate-600">
+            4-slide live walkthrough linking directly into the working routes.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">
               <Presentation className="w-3.5 h-3.5" />
               Live-Linked Walkthrough
@@ -58,12 +64,6 @@ export function PresentationPage() {
             <SyntheticDemoBadge />
             <ProjectionBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Judge Presentation Flow
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            4-slide live walkthrough linking directly into the working routes.
-          </p>
         </div>
       </div>
 

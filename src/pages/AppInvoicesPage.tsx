@@ -82,15 +82,11 @@ export function AppInvoicesPage() {
       <WorkspaceSubnav />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
-            <Badge tone="ink">F4 &amp; F5 · Governance &amp; Guards</Badge>
-            <SyntheticDemoBadge />
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
             Invoices, Approval Gates &amp; Idempotency Guards
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600">
             Approval threshold: <strong className="tabular-nums">{formatUsdCents(state.policy.approvalThresholdUsdCents)}</strong> (configurable at{' '}
             <Link to="/admin" className="text-[#059669] underline">
               /admin
@@ -98,6 +94,10 @@ export function AppInvoicesPage() {
             ). Total ledger: <strong className="tabular-nums">{state.invoices.length} invoices</strong> ·{' '}
             <strong className="tabular-nums">{formatUsdCents(totalBalanceCents)}</strong>.
           </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Badge tone="ink">F4 &amp; F5 · Governance &amp; Guards</Badge>
+            <SyntheticDemoBadge />
+          </div>
         </div>
 
         <button

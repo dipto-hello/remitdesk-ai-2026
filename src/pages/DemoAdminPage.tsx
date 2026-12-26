@@ -12,20 +12,20 @@ export function DemoAdminPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Demo Admin Governance Snapshot
+          </h1>
+          <p className="text-sm text-slate-600">
+            Preview live workspace caps, rule coverage, and pending human-approval gates without any shared passwords or real auth secrets.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">
               <ShieldCheck className="w-3.5 h-3.5" />
               Synthetic Admin Preview
             </Badge>
             <SyntheticDemoBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Demo Admin Governance Snapshot
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Preview live workspace caps, rule coverage, and pending human-approval gates without any shared passwords or real auth secrets.
-          </p>
         </div>
 
         <Link

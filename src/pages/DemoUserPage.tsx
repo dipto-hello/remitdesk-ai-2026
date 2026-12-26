@@ -17,22 +17,22 @@ export function DemoUserPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            1-Click Demo User Tour
+          </h1>
+          <p className="text-sm text-slate-600">
+            Walk through the complete freelance studio workflow without any login wall. Current state holds{' '}
+            <strong>{state.contracts.length}</strong> contracts, <strong>{state.invoices.length}</strong> invoices,{' '}
+            <strong>{state.remittance_payouts.length}</strong> payouts, and <strong>{state.tax_expenses.length}</strong> expenses.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="emerald">
               <UserCheck className="w-3.5 h-3.5" />
               Freelancer / Studio User Journey
             </Badge>
             <SyntheticDemoBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            1-Click Demo User Tour
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Walk through the complete freelance studio workflow without any login wall. Current state holds{' '}
-            <strong>{state.contracts.length}</strong> contracts, <strong>{state.invoices.length}</strong> invoices,{' '}
-            <strong>{state.remittance_payouts.length}</strong> payouts, and <strong>{state.tax_expenses.length}</strong> expenses.
-          </p>
         </div>
 
         <button

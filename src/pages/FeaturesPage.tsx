@@ -9,20 +9,20 @@ export function FeaturesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Feature Claims Matrix (F1–F10)
+          </h1>
+          <p className="text-sm text-slate-600">
+            Every feature claim is directly testable logged-out in under 20 seconds. Zero login walls, zero dead links.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="emerald">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {builtCount}/{FEATURE_CLAIMS.length} Built
             </Badge>
             <SyntheticDemoBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Feature Claims Matrix (F1–F10)
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Every feature claim is directly testable logged-out in under 20 seconds. Zero login walls, zero dead links.
-          </p>
         </div>
       </div>
 

@@ -33,17 +33,17 @@ export function AppTaxPage() {
       <WorkspaceSubnav />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            PRC Tracker &amp; Deductible Expenses
+          </h1>
+          <p className="text-sm text-slate-600">
+            Aligned as a design target with Bangladesh Income Tax Act 2023 (IT/ITES banking-channel &amp; Sixth Schedule recordkeeping) and Bangladesh Bank FERA 1947 PRC practices. <strong>Not legal or CA advice.</strong>
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">F6 · PRC &amp; Tax Readiness</Badge>
             <SyntheticDemoBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            PRC Tracker &amp; Deductible Expenses
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Aligned as a design target with Bangladesh Income Tax Act 2023 (IT/ITES banking-channel &amp; Sixth Schedule recordkeeping) and Bangladesh Bank FERA 1947 PRC practices. <strong>Not legal or CA advice.</strong>
-          </p>
         </div>
       </div>
 

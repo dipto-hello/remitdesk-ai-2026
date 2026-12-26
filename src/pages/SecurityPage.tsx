@@ -4,20 +4,20 @@ import { Badge, FallbackModeBadge } from '../components/Badge';
 export function SecurityPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <div className="flex flex-wrap gap-2 mb-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+          Security Posture &amp; Responsible AI Disclosure
+        </h1>
+        <p className="text-sm text-slate-600">
+          Clear distinction between this open zero-login browser demo and planned multi-tenant production controls.
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Badge tone="emerald">
             <ShieldCheck className="w-3.5 h-3.5" />
             Security, Privacy &amp; Responsible AI
           </Badge>
           <FallbackModeBadge />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-          Security Posture &amp; Responsible AI Disclosure
-        </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Clear distinction between this open zero-login browser demo and planned multi-tenant production controls.
-        </p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">

@@ -3,17 +3,17 @@ import { Badge, FallbackModeBadge } from '../components/Badge';
 export function PromptPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <div className="flex flex-wrap gap-2 mb-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+          Prompt &amp; Agent Harness Summary
+        </h1>
+        <p className="text-sm text-slate-600">
+          Transparent summary of the RemitDesk AI agent boundaries and system design (no fabricated chat transcripts).
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Badge tone="ink">Architecture Summary</Badge>
           <FallbackModeBadge />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-          Prompt &amp; Agent Harness Summary
-        </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Transparent summary of the RemitDesk AI agent boundaries and system design (no fabricated chat transcripts).
-        </p>
       </div>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4 text-sm text-slate-700 leading-relaxed">

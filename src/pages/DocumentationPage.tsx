@@ -9,14 +9,16 @@ const ROUTE_LIST = [
 export function DocumentationPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <Badge tone="ink">Technical Documentation</Badge>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
           RemitDesk AI Setup, Formulas &amp; Routes
         </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Reference guide for developers and judges inspecting the deterministic engine and public routes.
+        <p className="text-sm text-slate-600">
+          Reference guide for developers and users inspecting the deterministic engine and public routes.
         </p>
+        <div className="pt-1">
+          <Badge tone="ink">Technical Documentation</Badge>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">

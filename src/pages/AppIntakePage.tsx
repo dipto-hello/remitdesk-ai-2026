@@ -111,18 +111,18 @@ export function AppIntakePage() {
       <WorkspaceSubnav />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Milestone SOW Extraction
+          </h1>
+          <p className="text-sm text-slate-600">
+            Convert informal English or Banglish client threads into locked milestone cards with verbatim evidence quotes. Unknown values stay <code className="font-mono text-xs bg-slate-100 px-1 rounded">null</code> and block invoicing.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">F1 · Agent A Intake</Badge>
             <SyntheticDemoBadge />
             <FallbackModeBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Milestone SOW Extraction
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Convert informal English or Banglish client threads into locked milestone cards with verbatim evidence quotes. Unknown values stay <code className="font-mono text-xs bg-slate-100 px-1 rounded">null</code> and block invoicing.
-          </p>
         </div>
       </div>
 

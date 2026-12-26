@@ -3,17 +3,17 @@ import { Badge, FallbackModeBadge } from '../components/Badge';
 export function ArchitecturePage() {
   return (
     <div className="space-y-6">
-      <div>
-        <div className="flex flex-wrap gap-2 mb-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+          Real vs. Simulated Boundaries &amp; Agent Harness
+        </h1>
+        <p className="text-sm text-slate-600">
+          Inline SVG diagram showing exactly what runs deterministically in the browser today versus planned production infrastructure.
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Badge tone="ink">System Architecture</Badge>
           <FallbackModeBadge />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-          Real vs. Simulated Boundaries &amp; Agent Harness
-        </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Inline SVG diagram showing exactly what runs deterministically in the browser today versus planned production infrastructure.
-        </p>
       </div>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xs overflow-x-auto">

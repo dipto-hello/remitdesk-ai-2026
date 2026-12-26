@@ -101,18 +101,18 @@ export function AppContractsPage() {
     <div className="space-y-6">
       <WorkspaceSubnav />
 
-      <div>
-        <div className="flex flex-wrap gap-2 mb-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+          Locked SOWs &amp; Change Order Drafter
+        </h1>
+        <p className="text-sm text-slate-600">
+          Protect sprint hours from silent add-ons. Out-of-SOW requests cannot mutate locked contract totals and automatically produce a priced Change Order draft (<code className="font-mono text-xs">R-04</code>).
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
           <Badge tone="ink">F3 · Scope Creep Blocker</Badge>
           <SyntheticDemoBadge />
           <FallbackModeBadge />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-          Locked SOWs &amp; Change Order Drafter
-        </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Protect sprint hours from silent add-ons. Out-of-SOW requests cannot mutate locked contract totals and automatically produce a priced Change Order draft (<code className="font-mono text-xs">R-04</code>).
-        </p>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-6">

@@ -57,17 +57,17 @@ export function AdminPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap gap-2 mb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Admin Policy, Rule Toggles &amp; Memory Inspector
+          </h1>
+          <p className="text-sm text-slate-600">
+            Adjust live approval thresholds, FX cap bps, and <code className="font-mono text-xs">R-01..R-12</code> toggles. Changes take effect immediately across <code className="font-mono text-xs">/app</code> and log to <code className="font-mono text-xs">/audit</code>.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
             <Badge tone="ink">F7 · Policy &amp; Rule Console</Badge>
             <SyntheticDemoBadge />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Admin Policy, Rule Toggles &amp; Memory Inspector
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Adjust live approval thresholds, FX cap bps, and <code className="font-mono text-xs">R-01..R-12</code> toggles. Changes take effect immediately across <code className="font-mono text-xs">/app</code> and log to <code className="font-mono text-xs">/audit</code>.
-          </p>
         </div>
 
         <div className="flex gap-2">
