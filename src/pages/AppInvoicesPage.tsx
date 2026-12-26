@@ -142,7 +142,7 @@ export function AppInvoicesPage() {
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Table */}
-        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
+        <section className="lg:col-span-7 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-bold text-sm text-[#0F172A]">Seeded Invoices (Click row to inspect)</h2>
             <button
@@ -230,7 +230,7 @@ export function AppInvoicesPage() {
         </section>
 
         {/* Action Panel */}
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+        <section className="lg:col-span-5 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
               <p className="text-xs font-mono text-slate-400">{selectedInvoice.contract_id}</p>

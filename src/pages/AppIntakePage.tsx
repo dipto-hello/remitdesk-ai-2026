@@ -128,7 +128,7 @@ export function AppIntakePage() {
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Input panel */}
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+        <section className="lg:col-span-5 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
           <div>
             <label htmlFor="intake-preset" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
               Load Synthetic Chat Preset
@@ -194,7 +194,7 @@ export function AppIntakePage() {
         </section>
 
         {/* Output panel */}
-        <section className="lg:col-span-7 space-y-4">
+        <section className="lg:col-span-7 min-w-0 space-y-4">
           {!extraction ? (
             <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
               <Sparkles className="w-8 h-8 text-slate-400 mx-auto mb-3" />

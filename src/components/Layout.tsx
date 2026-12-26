@@ -185,7 +185,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">{children}</main>
+      <main className="flex-1 max-w-7xl w-full min-w-0 overflow-x-clip mx-auto px-4 py-6 sm:py-8">{children}</main>
 
       <footer className="bg-white border-t border-slate-200 mt-12">
         <div className="max-w-7xl mx-auto px-4 py-8">

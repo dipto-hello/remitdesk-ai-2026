@@ -161,7 +161,7 @@ export function PitchDeckPage() {
 
           {/* Revenue Table + SVG Bar Chart */}
           <div className="grid lg:grid-cols-12 gap-6">
-            <section className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
+            <section className="lg:col-span-8 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-bold text-base text-[#0F172A] inline-flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-[#059669]" />
@@ -198,7 +198,7 @@ export function PitchDeckPage() {
               </p>
             </section>
 
-            <section className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+            <section className="lg:col-span-4 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="font-bold text-sm text-[#0F172A]">ARR Growth Curve</h2>
                 <ProjectionBadge />

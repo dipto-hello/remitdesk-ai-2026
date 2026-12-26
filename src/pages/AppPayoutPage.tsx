@@ -135,7 +135,7 @@ export function AppPayoutPage() {
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Form */}
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+        <section className="lg:col-span-5 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="gross-usd" className="block text-xs font-semibold text-slate-700 mb-1">
@@ -214,7 +214,7 @@ export function AppPayoutPage() {
         </section>
 
         {/* Results */}
-        <section className="lg:col-span-7 space-y-4">
+        <section className="lg:col-span-7 min-w-0 space-y-4">
           {calcResult && !calcResult.ok ? (
             <div className="bg-red-50 border border-red-200 rounded-2xl p-5 flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
@@ -346,7 +346,7 @@ export function AppPayoutPage() {
           )}
 
           {/* Neutral Rail Comparison Table */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
+          <div className="min-w-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs overflow-x-auto">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h2 className="font-bold text-sm text-[#0F172A]">
                 Neutral Rail Comparison (Payoneer vs. Wise vs. SWIFT)
